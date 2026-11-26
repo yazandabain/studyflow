@@ -1,0 +1,47 @@
+# Secrets and machine-specific configuration
+.env
+.env.*
+!.env.example
+.envrc
+.npmrc
+auth.json
+credentials.json
+*.key
+*.pem
+*.p12
+*.pfx
+.aws/
+
+# Local databases and runtime output
+*.sqlite*
+*.db
+*.db-*
+*.sql
+*.dump
+*.log
+/studyflow-api/public/storage
+/studyflow-api/storage/app/private/
+
+# Dependencies, build output, and tool caches
+node_modules/
+vendor/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Local notes, coursework, and legacy smoke scripts
+/.local/
+/studyflow-api/tests-smoke/
+/StudyFlow_Doc.pdf
+/studyflow_handoff/
+.agents/
+.claude/
+.codex/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
