@@ -4,7 +4,7 @@ import { Loader2, Plus, Trash2, X } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
-import { Dialog, DialogContent } from '@/components/ui/dialog'
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import {
   Select,
@@ -225,7 +225,11 @@ export function TaskDetailModal({ taskId, open, onOpenChange }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[92vh] w-[calc(100vw-1.5rem)] max-w-[580px] overflow-y-auto p-0 sm:rounded-2xl">
+      <DialogContent
+        aria-describedby={undefined}
+        className="max-h-[92vh] w-[calc(100vw-1.5rem)] max-w-[580px] overflow-y-auto p-0 sm:rounded-2xl"
+      >
+        <DialogTitle className="sr-only">{isCreateMode ? 'New task' : 'Task details'}</DialogTitle>
         {!isCreateMode && (isLoading || !task) ? (
           <div className="flex items-center justify-center p-12 text-text-secondary">
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -233,7 +237,7 @@ export function TaskDetailModal({ taskId, open, onOpenChange }: Props) {
           </div>
         ) : (
           <>
-            <div className="flex items-center justify-between border-b border-border-default px-5 py-3">
+            <div className="flex items-center justify-between border-b border-border-default py-3 pl-5 pr-12">
               {isCreateMode ? (
                 <span className="text-[12px] font-bold text-text-primary">New Task</span>
               ) : subject ? (
@@ -487,13 +491,13 @@ export function TaskDetailModal({ taskId, open, onOpenChange }: Props) {
 
         {task ? <Dialog open={confirmDelete} onOpenChange={setConfirmDelete}>
           <DialogContent className="max-w-[440px]">
-            <h3 className="text-[16px] font-bold tracking-tight text-text-primary">
+            <DialogTitle className="text-[16px] font-bold tracking-tight text-text-primary">
               Delete task?
-            </h3>
-            <p className="text-[13px] text-text-secondary">
+            </DialogTitle>
+            <DialogDescription className="text-[13px] text-text-secondary">
               <strong className="font-semibold text-text-primary">{task?.title}</strong> and all
               its subtasks, study sessions, and pomodoro sessions will be removed.
-            </p>
+            </DialogDescription>
             <div className="rounded-md border border-danger-border bg-danger-bg px-3 py-2 text-[12px] text-danger-text">
               This action cannot be undone.
             </div>
